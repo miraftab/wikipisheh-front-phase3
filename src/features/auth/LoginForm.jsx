@@ -49,13 +49,22 @@ function LoginForm() {
     });
   }
 
-  const circleHeader = <Typography variant="h5" color="common.white">ورود</Typography>;
+  const circleHeader = <Typography variant="h5" sx={{
+    color: "common.white"
+  }}>ورود</Typography>;
   const circleBottom = <LoginRegisterLink variant="login"/>;
 
   return (
     <CircledCenterContents circleHeader={circleHeader} circleBottom={circleBottom}>
-      <Box component="form" display="flex" flexDirection="column" width="80%" rowGap={2}
-           onSubmit={handleSubmit(onLoginSubmit)}>
+      <Box
+        component="form"
+        onSubmit={handleSubmit(onLoginSubmit)}
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          width: "80%",
+          rowGap: 2
+        }}>
         <WpTextField
           dir="ltr"
           id="username" autoComplete="email" required error={error !== null}
@@ -85,7 +94,11 @@ function LoginForm() {
               </InputAdornment>)
             }
           }}/>
-        <Box display="flex" justifyContent="flex-end">
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "flex-end"
+          }}>
           <Button variant="text" size="small" disableRipple sx={{color: "common.white", m: 0, p: 0, mr: 1}}
                   onClick={() => {
                     dispatch(setRegistering(false));

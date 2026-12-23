@@ -29,22 +29,42 @@ function WordCart({word}) {
           mr: 2
         }}>
         <CardContent sx={{display: "flex", flexDirection: "column", my: 1, "&.MuiCardContent-root": {py: 1}}}>
-          <Typography variant="body2" color="secondary.main">{word.field_word.title}</Typography>
+          <Typography variant="body2" sx={{
+            color: "secondary.main"
+          }}>{word.field_word.title}</Typography>
           <Typography variant="h6">{word.word}</Typography>
-          <Typography variant="subtitle1" color="primary.main" align="right" dir="ltr">
+          <Typography variant="subtitle1" align="right" dir="ltr" sx={{
+            color: "primary.main"
+          }}>
             /{word.pronunciation}/
           </Typography>
 
           {(word.translation || word.root_word) &&
-            <Box display="flex" flexDirection={{xs: "column", sm: "row"}} justifyContent="flext-start"
-                 alignItems={{xs: "flex-start", sm: "center"}} gap={{xs: 1, sm: 2}}>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: {xs: "column", sm: "row"},
+                justifyContent: "flext-start",
+                alignItems: {xs: "flex-start", sm: "center"},
+                gap: {xs: 1, sm: 2}
+              }}>
               {word.translation &&
-                <Box display="flex" alignItems="center" columnGap={1}>
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    columnGap: 1
+                  }}>
                   <Chip label="وام‌واژه" size="small" sx={{bgcolor: "secondary.dark", color: "common.white", px: 0.5}}/>
                   <Typography variant="body2">{word.translation}</Typography>
                 </Box>}
               {word.root_word &&
-                <Box display="flex" alignItems="center" columnGap={1}>
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    columnGap: 1
+                  }}>
                   <Chip label="ریشهٔ واژه" size="small"
                         sx={{bgcolor: "secondary.dark", color: "common.white", px: 0.5}}/>
                   <Typography variant="body2">{word.root_word}</Typography>
@@ -52,7 +72,9 @@ function WordCart({word}) {
             </Box>}
 
           {word.category.length > 0 &&
-            <Box mt={1}>
+            <Box sx={{
+              mt: 1
+            }}>
               <Chip label={categoriesChip(word.category)} size="small" sx={{px: 0.5}}/>
             </Box>
           }
@@ -60,12 +82,24 @@ function WordCart({word}) {
           {(word.synonyms.length > 0 || word.antonyms.length > 0) &&
             <Box>
               {word.synonyms.length > 0 &&
-                <Box display="flex" alignItems="center" columnGap={1} mt={1}>
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    columnGap: 1,
+                    mt: 1
+                  }}>
                   <Chip label="مترادف" size="small" sx={{bgcolor: "primary.main", color: "common.white", px: 0.5}}/>
                   <Typography variant="body2">{SynonymsAntonyms(word.synonyms)}</Typography>
                 </Box>}
               {word.antonyms.length > 0 &&
-                <Box display="flex" alignItems="center" columnGap={1} mt={1}>
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    columnGap: 1,
+                    mt: 1
+                  }}>
                   <Chip label="متضاد" size="small" sx={{bgcolor: "secondary.main", color: "common.white", px: 0.5}}/>
                   <Typography variant="body2">{SynonymsAntonyms(word.antonyms)}</Typography>
                 </Box>}
@@ -81,7 +115,13 @@ function WordCart({word}) {
 
         </CardContent>
         {word.img_1 &&
-          <Box height="100%" display="flex" justifyContent="center" alignItems="center">
+          <Box
+            sx={{
+              height: "100%",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center"
+            }}>
             <CardMedia component="img" image={`${BASE_URL}${word.img_1}`} alt={word.title}
                        sx={{maxHeight: "5rem", maxWidth: "5rem", width: "auto", height: "auto", mr: 2, my: 1}}/>
           </Box>

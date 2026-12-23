@@ -20,8 +20,15 @@ function WordDetailPage() {
 
   if (error) {
     return (
-      <Box bgcolor="common.white" borderRadius="0 0 2rem 2rem" pt="2rem">
-        <Box p="4rem">
+      <Box
+        sx={{
+          bgcolor: "common.white",
+          borderRadius: "0 0 2rem 2rem",
+          pt: "2rem"
+        }}>
+        <Box sx={{
+          p: "4rem"
+        }}>
           <Typography align="center" variant="body1">
             مدخل یافت نشد.
           </Typography>
@@ -34,12 +41,19 @@ function WordDetailPage() {
   const pageDescription = `${word.field_word.title} - ${word.word} - ${word.pronunciation}`;
 
   return (
-    <Box bgcolor="common.white" borderRadius="0 0 2rem 2rem" pt="2rem">
+    <Box
+      sx={{
+        bgcolor: "common.white",
+        borderRadius: "0 0 2rem 2rem",
+        pt: "2rem"
+      }}>
       <WpPageMetaData title={pageTitle} description={pageDescription} name={pageTitle}
                       canonicalUrl={`words/${word.word}`}/>
 
       <WordPageTitle wordField={word.field_word.title} wordTitle={pageTitle} wordPronunciation={word.pronunciation}/>
-      <Box p="1rem 2rem 2rem">
+      <Box sx={{
+        p: "1rem 2rem 2rem"
+      }}>
         <WordDetail word={word}/>
       </Box>
     </Box>

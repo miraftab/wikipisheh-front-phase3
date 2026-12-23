@@ -27,10 +27,28 @@ function WordImage({imgUrl, imgAlt, imgDesc, imgRef}) {
   };
 
   return (
-    <Box display="flex" flexDirection="column" justifyContent="flex-start" alignItems="center" mt={2}>
-      <Box component="img" src={`${BASE_URL}/${imgUrl}`} alt={imgAlt} mb={1} borderRadius={1}
-           maxHeight={{xs: "5rem", sm: "7rem", lg: "10rem"}} maxWidth={{xs: "5rem", sm: "7rem", lg: "10rem"}}
-           width="auto" height="auto" onClick={handleClickOpen()} sx={{cursor: "pointer"}}/>
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "flex-start",
+        alignItems: "center",
+        mt: 2
+      }}>
+      <Box
+        component="img"
+        src={`${BASE_URL}/${imgUrl}`}
+        alt={imgAlt}
+        onClick={handleClickOpen()}
+        sx={{
+          mb: 1,
+          borderRadius: 1,
+          maxHeight: {xs: "5rem", sm: "7rem", lg: "10rem"},
+          maxWidth: {xs: "5rem", sm: "7rem", lg: "10rem"},
+          width: "auto",
+          height: "auto",
+          cursor: "pointer"
+        }} />
       {imgDesc && <Typography variant="caption" align="center">{imgDesc}</Typography>}
       {imgRef && <Typography variant="caption" align="center">منبع: {imgRef}</Typography>}
 
@@ -68,7 +86,9 @@ function WordImage({imgUrl, imgAlt, imgDesc, imgRef}) {
             <Divider/>
           </>
           :
-          <Box height="1rem"/>
+          <Box sx={{
+            height: "1rem"
+          }}/>
         }
         <DialogContent>
           <DialogContentText
@@ -76,12 +96,22 @@ function WordImage({imgUrl, imgAlt, imgDesc, imgRef}) {
             id="source-image"
             tabIndex={-1}
           >
-            <Box component="img" src={`${BASE_URL}/${imgUrl}`} alt={imgAlt} maxWidth="100%" maxHeight="100%"
-                 width="auto" height="auto"/>
+            <Box
+              component="img"
+              src={`${BASE_URL}/${imgUrl}`}
+              alt={imgAlt}
+              sx={{
+                maxWidth: "100%",
+                maxHeight: "100%",
+                width: "auto",
+                height: "auto"
+              }} />
           </DialogContentText>
         </DialogContent>
         {imgRef &&
-          <Box width="100%">
+          <Box sx={{
+            width: "100%"
+          }}>
             <Divider/>
             <Typography component="p" variant="caption" align="center" sx={{mt: 1}}>منبع: {imgRef}</Typography>
           </Box>

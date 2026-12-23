@@ -20,11 +20,18 @@ function WordsListPage() {
   }, [navigate, searchPageTitle]);
 
   return (
-    <Box bgcolor="common.white" borderRadius="0 0 2rem 2rem" pt="2rem">
+    <Box
+      sx={{
+        bgcolor: "common.white",
+        borderRadius: "0 0 2rem 2rem",
+        pt: "2rem"
+      }}>
       <WpPageMetaData title={pageTitle} description="ویکی‌پیشه، فرهنگ واژگان پیشه‌ها" name={pageTitle} canonicalUrl='words'/>
 
       <PageTitle pageTitle={pageTitle}/>
-      <Box p={{xs: "1rem", md: "2rem"}}>
+      <Box sx={{
+        p: {xs: "1rem", md: "2rem"}
+      }}>
         <WordsSearchList/>
       </Box>
     </Box>

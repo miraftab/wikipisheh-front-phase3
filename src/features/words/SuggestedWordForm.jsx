@@ -36,8 +36,16 @@ function SuggestedWordForm() {
   }
 
   const wordCountDetail = (
-    <Box display="flex" flexDirection="column" justifyContent="center" alignItems="center" width="90%"
-         maxWidth="700px" mb={5}>
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        alignItems: "center",
+        width: "90%",
+        maxWidth: "700px",
+        mb: 5
+      }}>
       <Typography align="center" gutterBottom>
         {digitsEnToFa(word_count)} واژه در {digitsEnToFa(fields_count)} پیشه مرتبط با «{suggestedWord}» در بانک
         اطلاعاتی ویکی‌پیشه موجود است.
@@ -53,7 +61,13 @@ function SuggestedWordForm() {
 
   if (!isAuthenticated) {
     return (
-      <Box display="flex" flexDirection="column" justifyContent="center" alignItems="center">
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          alignItems: "center"
+        }}>
         {word_count > 0 && wordCountDetail}
         <Typography align="center" gutterBottom>برای پیشنهاد واژه، لطفاً ابتدا وارد وبگاه شوید.</Typography>
         <MuiLink component={Link} to={`/login?next=/words/suggestedword?word=${suggestedWord}`} underline="hover">
@@ -70,10 +84,27 @@ function SuggestedWordForm() {
   }
 
   return (
-    <Box display="flex" flexDirection="column" justifyContent="center" alignItems="center" width="100%" my={2}>
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        alignItems: "center",
+        width: "100%",
+        my: 2
+      }}>
       {word_count > 0 && wordCountDetail}
-      <Box component="form" display="flex" flexDirection="column" justifyContent="center" alignItems="center"
-           width="90%" maxWidth="700px" onSubmit={handleSubmit(onFormSubmit)}>
+      <Box
+        component="form"
+        onSubmit={handleSubmit(onFormSubmit)}
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          alignItems: "center",
+          width: "90%",
+          maxWidth: "700px"
+        }}>
         <Grid container size={12} spacing={2}>
 
           <Grid container spacing={2} size={12}>
@@ -222,7 +253,14 @@ function SuggestedWordForm() {
           <Grid container spacing={2} size={12}>
             <Grid size={2}></Grid>
             <Grid size={10}>
-              <Box width="100%" display="flex" justifyContent="space-between" alignItems="center" columnGap={2}>
+              <Box
+                sx={{
+                  width: "100%",
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  columnGap: 2
+                }}>
                 <WpButton variant="contained" size="small" fullWidth disableElevation color="secondary"
                           onClick={() => navigate(-1)} disabled={isLoading}>
                   بازگشت

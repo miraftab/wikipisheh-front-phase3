@@ -13,7 +13,13 @@ function Colleagues() {
         روال گذشته، اطلاعاتی میان مدیریت ویکی‌پیشه و مخاطبان- مردم- مبادله خواهد شد تا به رشد و تصحیح ویکی‌پیشه و پایگاه
         دادهء آن، سادا، منجر شود.
       </Typography>
-      <Typography variant="h5" color="primary.main" gutterBottom sx={{mt: 2}}>
+      <Typography
+        variant="h5"
+        gutterBottom
+        sx={{
+          color: "primary.main",
+          mt: 2
+        }}>
         ساختار نهادی و نیروی انسانی ویکی‌پیشه
       </Typography>
       <List sx={{width: "100%", maxWidth: "20rem", bgcolor: "background.paper"}}>

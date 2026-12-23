@@ -10,14 +10,27 @@ function LoginPage() {
   const Offset = styled("div")(({theme}) => theme.mixins.toolbar);
 
   return (
-    <Box width="100vw" height="100vh" overflow="hidden" display="flex" flexDirection="column"
-         justifyContent="space-between" alignItems="space-between" position="relative">
+    <Box
+      sx={{
+        width: "100vw",
+        height: "100vh",
+        overflow: "hidden",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        alignItems: "space-between",
+        position: "relative"
+      }}>
       <WpPageMetaData title="ورود" description="ویکی‌پیشه، فرهنگ واژگان پیشه‌ها" name="ورود" canonicalUrl="login"/>
 
       <LoginHeader/>
       <Offset/>
 
-      <Box width="100%" flexGrow={1}>
+      <Box
+        sx={{
+          width: "100%",
+          flexGrow: 1
+        }}>
         <LoginForm/>
       </Box>
 

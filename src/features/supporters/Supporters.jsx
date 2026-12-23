@@ -14,7 +14,12 @@ function Supporters() {
   }
 
   return (
-    <Box display="flex" flexDirection="column" rowGap={5}>
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        rowGap: 5
+      }}>
       {supporters.map((supporter) => <SupporterCard key={supporter.id} supporter={supporter}/>)}
     </Box>
   );

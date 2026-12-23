@@ -21,20 +21,49 @@ function MainHeader() {
   const [defaultSearchedWord, setDefaultSearchedWord] = useState(searchedWord);
 
   return (
-    <Box width="100%" bgcolor="primary.main">
+    <Box
+      sx={{
+        width: "100%",
+        bgcolor: "primary.main"
+      }}>
       <AppBar position="static" sx={{boxShadow: "none", maxWidth: "xl", m: "0 auto"}}>
         <Toolbar sx={{py: 2, display: "flex", flexDirection: "column", rowGap: 2}}>
-          <Box width="100%" display="flex" flexDirection={{xs: "column", md: "row"}} justifyContent="space-between"
-               alignItems="center" rowGap={2}>
-            <Box width="100%" display="flex" justifyContent="space-between" alignItems="center">
+          <Box
+            sx={{
+              width: "100%",
+              display: "flex",
+              flexDirection: {xs: "column", md: "row"},
+              justifyContent: "space-between",
+              alignItems: "center",
+              rowGap: 2
+            }}>
+            <Box
+              sx={{
+                width: "100%",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center"
+              }}>
               <MuiLink component={Link} to="/" sx={{lineHeight: 0}}>
-                <Box component="img" src="/logo/logo-white.svg" alt="logo" maxHeight={{xs: "3rem", md: "4rem"}}
-                     width="auto" height="auto"/>
+                <Box
+                  component="img"
+                  src="/logo/logo-white.svg"
+                  alt="logo"
+                  sx={{
+                    maxHeight: {xs: "3rem", md: "4rem"},
+                    width: "auto",
+                    height: "auto"
+                  }} />
               </MuiLink>
 
               <Fade in={!showAdvancedSearch}>
-                <Box display={{xs: "none", md: "flex"}} justifyContent="center" alignItems="center"
-                     key={showAdvancedSearch}>
+                <Box
+                  key={showAdvancedSearch}
+                  sx={{
+                    display: {xs: "none", md: "flex"},
+                    justifyContent: "center",
+                    alignItems: "center"
+                  }}>
                   <SimpleSearchForm defaultSearchedWord={defaultSearchedWord}
                                     setDefaultSearchedWord={setDefaultSearchedWord}/>
                   <IconButton onClick={() => setShowAdvancedSearch((prev) => !prev)}>
@@ -48,8 +77,14 @@ function MainHeader() {
               </Box>
             </Box>
             <Fade in={!showAdvancedSearch}>
-              <Box width="100%" display={{xs: "flex", md: "none"}} justifyContent="space-between" alignItems="center"
-                   key={showAdvancedSearch}>
+              <Box
+                key={showAdvancedSearch}
+                sx={{
+                  width: "100%",
+                  display: {xs: "flex", md: "none"},
+                  justifyContent: "space-between",
+                  alignItems: "center"
+                }}>
                 <SimpleSearchForm defaultSearchedWord={defaultSearchedWord}
                                   setDefaultSearchedWord={setDefaultSearchedWord}/>
                 <IconButton onClick={() => setShowAdvancedSearch((prev) => !prev)}>
@@ -60,8 +95,15 @@ function MainHeader() {
           </Box>
         </Toolbar>
         <Collapse in={showAdvancedSearch}>
-          <Box width="100%" display="flex" justifyContent="center" alignItems="center" px={{xs: 2, md: 3}}
-               key={showAdvancedSearch}>
+          <Box
+            key={showAdvancedSearch}
+            sx={{
+              width: "100%",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              px: {xs: 2, md: 3}
+            }}>
             <AdvancedSearchComponent setShowAdvancedSearch={setShowAdvancedSearch}
                                      setDefaultSearchedWord={setDefaultSearchedWord}
                                      defaultSearchedWord={defaultSearchedWord}/>

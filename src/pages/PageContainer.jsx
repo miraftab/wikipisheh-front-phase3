@@ -18,13 +18,25 @@ function PageContainer() {
                  // borderLeft: "1px solid #eee", borderRight: "1px solid #eee",
                  // boxShadow: "0px 0px 10px 0px rgba(0,0,0,0.5)"
                }}>
-      <Grid container direction="column" justifyContent="space-between" minHeight="100vh">
+      <Grid
+        container
+        direction="column"
+        sx={{
+          justifyContent: "space-between",
+          minHeight: "100vh"
+        }}>
         <Grid container>
           <MainHeader/>
           <Offset/>
         </Grid>
 
-        <Grid container flexGrow={1} size="auto" pb="1rem">
+        <Grid
+          container
+          size="auto"
+          sx={{
+            flexGrow: 1,
+            pb: "1rem"
+          }}>
           <Container maxWidth="xl">
             <Outlet/>
           </Container>

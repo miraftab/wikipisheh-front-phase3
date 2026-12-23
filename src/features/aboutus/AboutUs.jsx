@@ -69,7 +69,9 @@ function AboutUs({enAbout = false}) {
         </Tabs>
       </Box>
       <CustomTabPanel value={value} index={0}>
-        <Typography variant="h5" color="primary.main" gutterBottom>درآمدی بر ویکی‌پیشه</Typography>
+        <Typography variant="h5" gutterBottom sx={{
+          color: "primary.main"
+        }}>درآمدی بر ویکی‌پیشه</Typography>
         <WikiPishehIntro/>
       </CustomTabPanel>
       <CustomTabPanel value={value} index={1}>

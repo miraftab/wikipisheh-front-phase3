@@ -11,12 +11,19 @@ function AboutUsPage() {
   const {enAbout} = location.state || {enAbout: false};
 
   return (
-    <Box bgcolor="common.white" borderRadius="0 0 2rem 2rem" pt="2rem">
+    <Box
+      sx={{
+        bgcolor: "common.white",
+        borderRadius: "0 0 2rem 2rem",
+        pt: "2rem"
+      }}>
       <WpPageMetaData title="دربارهٔ ویکی‌پیشه" description="ویکی‌پیشه، فرهنگ واژگان پیشه‌ها"
                       name="دربارهٔ ویکی‌پیشه" canonicalUrl="about-us"/>
 
       <PageTitle pageTitle="دربارهٔ ویکی‌پیشه"/>
-      <Box p={{xs: "1rem", md: "2rem"}}>
+      <Box sx={{
+        p: {xs: "1rem", md: "2rem"}
+      }}>
         <AboutUs enAbout={enAbout}/>
       </Box>
     </Box>

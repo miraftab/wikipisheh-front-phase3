@@ -35,16 +35,23 @@ function PageTitle({pageTitle}) {
   }
 
   return (
-    <Box display="flex" justifyContent="flex-start" alignItems="center">
-      <Typography variant={headerVariant} color="common.white"
-                  sx={{
-                    bgcolor: "primary.main",
-                    borderRadius: "0 2rem 2rem 0",
-                    pl: rightPadding,
-                    pr: "2rem",
-                    py: 1,
-                    maxWidth: '95%'
-                  }}>
+    <Box
+      sx={{
+        display: "flex",
+        justifyContent: "flex-start",
+        alignItems: "center"
+      }}>
+      <Typography
+        variant={headerVariant}
+        sx={{
+          color: "common.white",
+          bgcolor: "primary.main",
+          borderRadius: "0 2rem 2rem 0",
+          pl: rightPadding,
+          pr: "2rem",
+          py: 1,
+          maxWidth: '95%'
+        }}>
         {pageTitle}
       </Typography>
     </Box>

@@ -20,7 +20,13 @@ function ContactUsForm() {
 
   if (!isAuthenticated) {
     return (
-      <Box display="flex" flexDirection="column" justifyContent="center" alignItems="center">
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          alignItems: "center"
+        }}>
         <Typography align="center" gutterBottom>برای ارسال پیام، لطفاً ابتدا وارد وبگاه شوید.</Typography>
         <MuiLink component={Link} to="/login?next=/contact-us" underline="hover">ورود</MuiLink>
       </Box>
@@ -34,9 +40,26 @@ function ContactUsForm() {
   }
 
   return (
-    <Box display="flex" justifyContent="center" alignItems="center" width="100%" my={2}>
-      <Box component="form" display="flex" flexDirection="column" justifyContent="center" alignItems="center" gap={2}
-           width="90%" maxWidth="600px" onSubmit={handleSubmit(onFormSubmit)}>
+    <Box
+      sx={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        width: "100%",
+        my: 2
+      }}>
+      <Box
+        component="form"
+        onSubmit={handleSubmit(onFormSubmit)}
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          alignItems: "center",
+          gap: 2,
+          width: "90%",
+          maxWidth: "600px"
+        }}>
         <WpTextField
           id="title" required size="small" label="" variant="outlined" fullWidth placeholder="عنوان پیام"
           disabled={isLoading}
@@ -55,7 +78,14 @@ function ContactUsForm() {
           {...register("text", {
             required: "درج متن پیام ضروری است.",
           })}/>
-        <Box width="100%" display="flex" justifyContent="space-between" alignItems="center" columnGap={2}>
+        <Box
+          sx={{
+            width: "100%",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            columnGap: 2
+          }}>
           <WpButton variant="contained" size="small" fullWidth disableElevation color="secondary"
                     onClick={() => navigate(-1)} disabled={isLoading}>
             بازگشت

@@ -27,7 +27,9 @@ function GetEmailForm() {
   const formTitle = isRegistering ? "ثبت‌نام" : "بازنشانی رمز عبور";
   const bottomBtn = isPassResetting ? "both" : "register";
 
-  const circleHeader = <Typography variant="h5" color="common.white">{formTitle}</Typography>;
+  const circleHeader = <Typography variant="h5" sx={{
+    color: "common.white"
+  }}>{formTitle}</Typography>;
   const circleBottom = <LoginRegisterLink variant={bottomBtn}/>;
 
   const {registerOTP, isLoadingRegister, registerError} = useRequestOTP();
@@ -67,8 +69,15 @@ function GetEmailForm() {
 
   return (
     <CircledCenterContents circleHeader={circleHeader} circleBottom={circleBottom}>
-      <Box component="form" display="flex" flexDirection="column" width="80%" rowGap={2}
-           onSubmit={handleSubmit(onFormSubmit)}>
+      <Box
+        component="form"
+        onSubmit={handleSubmit(onFormSubmit)}
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          width: "80%",
+          rowGap: 2
+        }}>
         <WpTextField
           dir="ltr"
           id="email" autoComplete="email" required

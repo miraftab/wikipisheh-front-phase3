@@ -25,7 +25,9 @@ function GetNameForm() {
 
   const fieldsError = createFormErrorMessages(null, formErrors, ["first_name", "last_name"]);
 
-  const circleHeader = <Typography variant="h5" color="common.white">ثبت‌نام</Typography>;
+  const circleHeader = <Typography variant="h5" sx={{
+    color: "common.white"
+  }}>ثبت‌نام</Typography>;
   const circleBottom = <LoginRegisterLink variant="both"/>;
 
   function onFormSubmit(data) {
@@ -36,9 +38,18 @@ function GetNameForm() {
 
   return (
     <CircledCenterContents circleHeader={circleHeader} circleBottom={circleBottom}>
-      <Box component="form" display="flex" flexDirection="column" width="80%" rowGap={2}
-           onSubmit={handleSubmit(onFormSubmit)}>
-        <Typography variant="body1" color="common.white" align="center">
+      <Box
+        component="form"
+        onSubmit={handleSubmit(onFormSubmit)}
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          width: "80%",
+          rowGap: 2
+        }}>
+        <Typography variant="body1" align="center" sx={{
+          color: "common.white"
+        }}>
           نام و نام خانوادگی خود را وارد کنید.
         </Typography>
 

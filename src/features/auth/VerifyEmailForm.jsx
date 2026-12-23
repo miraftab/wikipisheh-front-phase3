@@ -63,7 +63,9 @@ function VerifyEmailForm() {
   const formTitle = isRegistering ? "ثبت‌نام" : "بازنشانی رمز عبور";
   const bottomBtn = isPassResetting ? "both" : "register";
 
-  const circleHeader = <Typography variant="h5" color="common.white">{formTitle}</Typography>;
+  const circleHeader = <Typography variant="h5" sx={{
+    color: "common.white"
+  }}>{formTitle}</Typography>;
   const circleBottom = <LoginRegisterLink variant={bottomBtn}/>;
 
 
@@ -109,14 +111,32 @@ function VerifyEmailForm() {
 
   return (
     <CircledCenterContents circleHeader={circleHeader} circleBottom={circleBottom}>
-      <Box component="form" display="flex" flexDirection="column" width="80%" rowGap={2}
-           onSubmit={handleSubmit(onFormSubmit)}>
-        <Typography variant="body1" color="common.white" align="center">
+      <Box
+        component="form"
+        onSubmit={handleSubmit(onFormSubmit)}
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          width: "80%",
+          rowGap: 2
+        }}>
+        <Typography variant="body1" align="center" sx={{
+          color: "common.white"
+        }}>
           کد ارسال‌شده به نشانی ایمیل {userEmail} را وارد کنید.
         </Typography>
-        <Box display="flex" flexDirection="row" justifyContent="center" alignItems="center" mb={1}>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "center",
+            alignItems: "center",
+            mb: 1
+          }}>
           <ArrowRightAltRoundedIcon fontSize="small" sx={{color: "secondary.main"}}/>
-          <Typography variant="body2" color="secondary.main">
+          <Typography variant="body2" sx={{
+            color: "secondary.main"
+          }}>
             <MuiLink component={Link} to="/get-email" underline="hover" sx={{color: "secondary.main"}}>
               تغییر نشانی ایمیل
             </MuiLink>
@@ -141,7 +161,14 @@ function VerifyEmailForm() {
         <FormFieldError fieldErrors={fieldsError?.otp_code}/>
         <FormFieldError fieldErrors={fieldsError?.non_field_errors}/>
 
-        <Box display="flex" flexDirection="row" justifyContent="space-betwen" alignItems="center" columnGap={1}>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "space-betwen",
+            alignItems: "center",
+            columnGap: 1
+          }}>
           <WpButton variant="contained" size="small" fullWidth disableElevation onClick={onRequestOtp}
                     disabled={isRunning}>
             {isRunning

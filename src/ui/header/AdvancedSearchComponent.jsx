@@ -81,14 +81,26 @@ function AdvancedSearchComponent({setShowAdvancedSearch, defaultSearchedWord, se
   }
 
   return (
-    <Box position="relative" width="100%" borderRadius={4} p={2} display="flex" flexDirection="column">
+    <Box
+      sx={{
+        position: "relative",
+        width: "100%",
+        borderRadius: 4,
+        p: 2,
+        display: "flex",
+        flexDirection: "column"
+      }}>
       <Divider sx={{borderColor: "secondary.main", mb: 2}}/>
       <IconButton onClick={() => setShowAdvancedSearch(false)}
                   sx={{position: "absolute", top: "1rem", right: ".5rem", color: "common.white"}}>
         <CloseRoundedIcon/>
       </IconButton>
-      <Typography variant="h5" color="common.white">جستجوی پیشرفته</Typography>
-      <Box component="form" mt={2} onSubmit={handleSubmit(onAdvSearchSubmit)}>
+      <Typography variant="h5" sx={{
+        color: "common.white"
+      }}>جستجوی پیشرفته</Typography>
+      <Box component="form" onSubmit={handleSubmit(onAdvSearchSubmit)} sx={{
+        mt: 2
+      }}>
         {/* Search word and alphabet*/}
         <Grid container direction="column" spacing={2}>
           <Grid container spacing={2} direction={{xs: "column", md: "row"}}>
@@ -134,12 +146,13 @@ function AdvancedSearchComponent({setShowAdvancedSearch, defaultSearchedWord, se
                         fullWidth size="small" placeholder="حروف الفبا"
                         {...params}
                         slotProps={{
+                          ...params.slotProps,
                           input: {
-                            ...params.InputProps,
+                            ...params.slotProps.input,
                             endAdornment: (
                               <>
                                 {isLoading ? <CircularProgress color="inherit" size={20}/> : null}
-                                {params.InputProps.endAdornment}
+                                {params.slotProps.input.endAdornment}
                               </>
                             ),
                           },
@@ -191,12 +204,13 @@ function AdvancedSearchComponent({setShowAdvancedSearch, defaultSearchedWord, se
                         fullWidth size="small" placeholder="پیشه‌ها"
                         {...params}
                         slotProps={{
+                          ...params.slotProps,
                           input: {
-                            ...params.InputProps,
+                            ...params.slotProps.input,
                             endAdornment: (
                               <>
                                 {isLoading ? <CircularProgress color="inherit" size={20}/> : null}
-                                {params.InputProps.endAdornment}
+                                {params.slotProps.input.endAdornment}
                               </>
                             ),
                           },
@@ -225,12 +239,13 @@ function AdvancedSearchComponent({setShowAdvancedSearch, defaultSearchedWord, se
                         fullWidth size="small" placeholder="مقولات"
                         {...params}
                         slotProps={{
+                          ...params.slotProps,
                           input: {
-                            ...params.InputProps,
+                            ...params.slotProps.input,
                             endAdornment: (
                               <>
                                 {isLoading ? <CircularProgress color="inherit" size={20}/> : null}
-                                {params.InputProps.endAdornment}
+                                {params.slotProps.input.endAdornment}
                               </>
                             ),
                           },
@@ -298,7 +313,9 @@ function AdvancedSearchComponent({setShowAdvancedSearch, defaultSearchedWord, se
                 )}
               />
             </Grid>
-            <Grid size="grow" display={{xs: "none", md: "block"}}></Grid>
+            <Grid size="grow" sx={{
+              display: {xs: "none", md: "block"}
+            }}></Grid>
             <Grid size={{xs: 12, md: 2}}>
               <WpButton variant="contained" disableElevation fullWidth size="small" type="submit">جستجو</WpButton>
             </Grid>

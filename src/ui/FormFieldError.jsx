@@ -21,7 +21,9 @@ function FormFieldError({fieldErrors}) {
             <ErrorOutlineRoundedIcon color="error"/>
           </ListItemIcon>
           <ListItemText primary={
-            <Typography variant="body2" color="common.white">
+            <Typography variant="body2" sx={{
+              color: "common.white"
+            }}>
               {err}
             </Typography>}/>
         </ListItem>

@@ -13,9 +13,21 @@ import RenderRelatedWordDefinition from "./RenderRelatedWordDefinition.jsx";
 function WordDefinition({category, definition, synonyms, antonyms, relatedWords, number, showNumber = true}) {
 
   return (
-    <Box display="flex" flexDirection="column" rowGap={1} mt={2} width='100%'>
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        rowGap: 1,
+        mt: 2,
+        width: '100%'
+      }}>
       {(definition || category.length > 0 || synonyms.length > 0 || antonyms.length > 0) &&
-        <Box display="flex" columnGap={1} width='100%'>
+        <Box
+          sx={{
+            display: "flex",
+            columnGap: 1,
+            width: '100%'
+          }}>
           {showNumber &&
             <Typography variant="body" align="justify" sx={{whiteSpace: "pre-line"}}>
               {digitsEnToFa(number)}.
@@ -33,7 +45,14 @@ function WordDefinition({category, definition, synonyms, antonyms, relatedWords,
       {(synonyms.length > 0 || antonyms.length > 0) &&
         <Box>
           {synonyms.length > 0 &&
-            <Box display="flex" alignItems="flex-start" columnGap={1} mt={1} ml={{xs: 0, sm: "1rem"}}>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "flex-start",
+                columnGap: 1,
+                mt: 1,
+                ml: {xs: 0, sm: "1rem"}
+              }}>
               {definition
                 ? <Chip label="مترادف" size="small" sx={{bgcolor: "primary.main", color: "common.white", px: 0.5}}/>
                 : <KeyboardBackspaceOutlinedIcon fontSize="small"/>
@@ -42,7 +61,14 @@ function WordDefinition({category, definition, synonyms, antonyms, relatedWords,
             </Box>
           }
           {antonyms.length > 0 &&
-            <Box display="flex" alignItems="flex-start" columnGap={1} mt={1} ml={{xs: 0, sm: "1rem"}}>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "flex-start",
+                columnGap: 1,
+                mt: 1,
+                ml: {xs: 0, sm: "1rem"}
+              }}>
               <Chip label="متضاد" size="small" sx={{bgcolor: "secondary.main", color: "common.white", px: 0.5}}/>
               <WordSynonymsAntonymsLink wordsArray={antonyms}/>
             </Box>

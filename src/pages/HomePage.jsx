@@ -8,8 +8,16 @@ import WpPageMetaData from "../ui/WpPageMetaData.jsx";
 function HomePage() {
 
   return (
-    <Box width="100vw" height="100vh" overflow="hidden" display="flex" justifyContent="center" alignItems="center"
-         position="relative">
+    <Box
+      sx={{
+        width: "100vw",
+        height: "100vh",
+        overflow: "hidden",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        position: "relative"
+      }}>
       <WpPageMetaData title="صفحهٔ نخست" description="ویکی‌پیشه، فرهنگ واژگان پیشه‌ها" name="صفحهٔ نخست"
                       canonicalUrl=""/>
       <HomeHeader/>

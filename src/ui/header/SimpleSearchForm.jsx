@@ -31,7 +31,9 @@ function SimpleSearchForm({defaultSearchedWord, setDefaultSearchedWord}) {
   }
 
   return (
-    <Box component="form" onSubmit={handleSubmit(onSearchSubmit)} width="100%">
+    <Box component="form" onSubmit={handleSubmit(onSearchSubmit)} sx={{
+      width: "100%"
+    }}>
       <Search>
         <SearchIconWrapper>
           <SearchIcon/>

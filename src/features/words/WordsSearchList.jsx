@@ -66,7 +66,15 @@ function WordsSearchList() {
       </Grid>
 
       {(pages > 1) &&
-        <Box display="flex" justifyContent="center" alignItems="center" sx={{mt: 5, mb: 2, width: "100%"}}>
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            mt: 5,
+            mb: 2,
+            width: "100%"
+          }}>
           <WpPagination page={page} showFirstButton showLastButton size={paginationSize} color="primary" count={pages}
                         onChange={(e, newPage) => {
                           searchParams.set("page", String(newPage));

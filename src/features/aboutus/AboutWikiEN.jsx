@@ -65,15 +65,38 @@ const rows3 = [
 function AboutWikiEn() {
 
   return (
-    <Box dir="ltr" width="100%" display="flex" flexDirection="column" rowGap={2} py={2}>
-      <Box width="100%" display="flex" justifyContent="center">
+    <Box
+      dir="ltr"
+      sx={{
+        width: "100%",
+        display: "flex",
+        flexDirection: "column",
+        rowGap: 2,
+        py: 2
+      }}>
+      <Box
+        sx={{
+          width: "100%",
+          display: "flex",
+          justifyContent: "center"
+        }}>
         <Box component="img" src="/logo/web-logo.svg" alt="Wiki-pisheh logo"/>
       </Box>
       <Typography dir="ltr" variant="h4">
         Wiki-pisheh: Persian vocational terminology based on field investigation
       </Typography>
-      <Box width="100%" p={3} display="flex" flexDirection="column" rowGap={2} bgcolor="grey.100" borderRadius={2}
-           border="1px solid" borderColor="primary.main">
+      <Box
+        sx={{
+          width: "100%",
+          p: 3,
+          display: "flex",
+          flexDirection: "column",
+          rowGap: 2,
+          bgcolor: "grey.100",
+          borderRadius: 2,
+          border: "1px solid",
+          borderColor: "primary.main"
+        }}>
         <Typography dir="ltr"><span style={{fontWeight: "bold"}}>Language:</span> Persian</Typography>
         <Typography dir="ltr">
           <span style={{fontWeight: "bold"}}>Funded and maintained by</span> Shahrdad Mirzaii

@@ -13,7 +13,11 @@ function LoginRegisterLink({variant = ""}) {
 
   if (variant === "login") {
     return (
-      <Box display="flex" justifyContent="center">
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "center"
+        }}>
         <Button variant="text" size="large" disableRipple sx={{color: "common.white", m: 0, p: 0}}
                 onClick={() => {
                   dispatch(setRegistering(true));
@@ -26,7 +30,11 @@ function LoginRegisterLink({variant = ""}) {
     );
   } else if (variant === "register") {
     return (
-      <Box display="flex" justifyContent="center">
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "center"
+        }}>
         <Button variant="text" size="large" disableRipple sx={{color: "common.white", m: 0, p: 0}}
                 onClick={() => {
                   dispatch(setRegistering(false));
@@ -39,7 +47,11 @@ function LoginRegisterLink({variant = ""}) {
     );
   } else {
     return (
-      <Box display="flex" justifyContent="center">
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "center"
+        }}>
         <Button variant="text" size="large" disableRipple sx={{color: "common.white", m: 0, p: 0}}
                 onClick={() => {
                   dispatch(setRegistering(false));

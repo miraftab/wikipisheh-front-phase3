@@ -72,7 +72,9 @@ function GetPasswordForm() {
   const formTitle = isRegistering ? "ثبت‌نام" : "بازنشانی رمز عبور";
   const bottomBtn = isPassResetting ? "both" : "register";
 
-  const circleHeader = <Typography variant="h5" color="common.white">{formTitle}</Typography>;
+  const circleHeader = <Typography variant="h5" sx={{
+    color: "common.white"
+  }}>{formTitle}</Typography>;
   const circleBottom = <LoginRegisterLink variant={bottomBtn}/>;
 
   function onFormSubmit(data) {
@@ -99,9 +101,18 @@ function GetPasswordForm() {
 
   return (
     <CircledCenterContents circleHeader={circleHeader} circleBottom={circleBottom}>
-      <Box component="form" display="flex" flexDirection="column" width="80%" rowGap={2}
-           onSubmit={handleSubmit(onFormSubmit)}>
-        <Typography variant="body1" color="common.white" align="center">
+      <Box
+        component="form"
+        onSubmit={handleSubmit(onFormSubmit)}
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          width: "80%",
+          rowGap: 2
+        }}>
+        <Typography variant="body1" align="center" sx={{
+          color: "common.white"
+        }}>
           رمز عبور خود را انتخاب کنید.
         </Typography>
 
@@ -124,19 +135,21 @@ function GetPasswordForm() {
               message: "رمز عبور باید شامل حداقل یک حرف بزرگ، یک حرف کوچک، یک عدد و یک کاراکتر خاص باشد."
             }
           })}
-          InputProps={{
-            endAdornment: (
-              <InputAdornment position="end">
-                <IconButton
-                  aria-label="toggle password visibility"
-                  onClick={handleClickShowPassword}
-                  onMouseDown={(e) => e.preventDefault()}
-                  edge="end"
-                >
-                  {showPassword ? <VisibilityOff/> : <Visibility/>}
-                </IconButton>
-              </InputAdornment>
-            )
+          slotProps={{
+            input: {
+              endAdornment: (
+                <InputAdornment position="end">
+                  <IconButton
+                    aria-label="toggle password visibility"
+                    onClick={handleClickShowPassword}
+                    onMouseDown={(e) => e.preventDefault()}
+                    edge="end"
+                  >
+                    {showPassword ? <VisibilityOff/> : <Visibility/>}
+                  </IconButton>
+                </InputAdornment>
+              )
+            }
           }}
         />
         <FormFieldError fieldErrors={fieldsError?.password}/>
@@ -153,19 +166,21 @@ function GetPasswordForm() {
             required: "وارد کردن تکرار رمز عبور ضروری است.",
             validate: (value) => getValues().password === value || "رمز عبور مطابقت ندارد."
           })}
-          InputProps={{
-            endAdornment: (
-              <InputAdornment position="end">
-                <IconButton
-                  aria-label="toggle password visibility"
-                  onClick={handleClickShowPassword2}
-                  onMouseDown={(e) => e.preventDefault()}
-                  edge="end"
-                >
-                  {showPassword2 ? <VisibilityOff/> : <Visibility/>}
-                </IconButton>
-              </InputAdornment>
-            )
+          slotProps={{
+            input: {
+              endAdornment: (
+                <InputAdornment position="end">
+                  <IconButton
+                    aria-label="toggle password visibility"
+                    onClick={handleClickShowPassword2}
+                    onMouseDown={(e) => e.preventDefault()}
+                    edge="end"
+                  >
+                    {showPassword2 ? <VisibilityOff/> : <Visibility/>}
+                  </IconButton>
+                </InputAdornment>
+              )
+            }
           }}
         />
 

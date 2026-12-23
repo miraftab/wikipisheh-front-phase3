@@ -10,13 +10,33 @@ import { Search, SearchIconWrapper, StyledInputBase } from "../../ui/headerSearc
 
 function LoginHeader() {
   return (
-    <Box width="100%" bgcolor="primary.main">
+    <Box
+      sx={{
+        width: "100%",
+        bgcolor: "primary.main"
+      }}>
       <AppBar position="static" sx={{boxShadow: "none", maxWidth: "xl", m: "0 auto"}}>
         <Toolbar sx={{py: 2, display: "flex", flexDirection: "column", rowGap: 2}}>
-          <Box width="100%" display="flex" flexDirection={{xs: "column", md: "row"}} justifyContent="space-between"
-               alignItems="center" rowGap={2} columnGap={2}>
+          <Box
+            sx={{
+              width: "100%",
+              display: "flex",
+              flexDirection: {xs: "column", md: "row"},
+              justifyContent: "space-between",
+              alignItems: "center",
+              rowGap: 2,
+              columnGap: 2
+            }}>
             <MuiLink component={Link} to="/" sx={{lineHeight: 0}}>
-              <Box component="img" src="/logo/logo-white.svg" alt="logo" maxHeight="4rem" width="auto" height="auto"/>
+              <Box
+                component="img"
+                src="/logo/logo-white.svg"
+                alt="logo"
+                sx={{
+                  maxHeight: "4rem",
+                  width: "auto",
+                  height: "auto"
+                }} />
             </MuiLink>
 
             <Search>
@@ -28,7 +48,9 @@ function LoginHeader() {
                 inputProps={{"aria-label": "search"}}
               />
             </Search>
-            <Box width={{xs: 0, md: "10rem"}}>
+            <Box sx={{
+              width: {xs: 0, md: "10rem"}
+            }}>
             </Box>
 
           </Box>

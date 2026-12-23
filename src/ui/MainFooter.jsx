@@ -37,7 +37,7 @@ function MainFooter({fixed = false}) {
         aria-labelledby="scroll-dialog-title"
         aria-describedby="scroll-dialog-description"
         dir={theme.direction}
-        PaperProps={{sx: {padding: ".7rem", borderRadius: 2, bgcolor: "grey.100"},}}
+        slotProps={{paper: {sx: {padding: ".7rem", borderRadius: 2, bgcolor: "grey.100"}}}}
         sx={{
           "& .MuiDialog-paper": {
             position: "relative", // Ensure the pseudo-element positions correctly
@@ -69,10 +69,32 @@ function MainFooter({fixed = false}) {
           </DialogContentText>
         </DialogContent>
       </Dialog>
-      <Box width="100%" height="5rem" display="flex" justifyContent="center" alignItems="center" sx={sxProps}>
-        <Box width="100%" display="flex" flexDirection="column" justifyContent="center" alignItems="center">
-          <Box display="flex" justifyContent="center" alignItems="center" columnGap={{xs: 1, md: 2}}
-               bgcolor="primary.main" p={1} width="100%">
+      <Box
+        sx={[{
+          width: "100%",
+          height: "5rem",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center"
+        }, ...(Array.isArray(sxProps) ? sxProps : [sxProps])]}>
+        <Box
+          sx={{
+            width: "100%",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            alignItems: "center"
+          }}>
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              columnGap: {xs: 1, md: 2},
+              bgcolor: "primary.main",
+              p: 1,
+              width: "100%"
+            }}>
             <Typography variant="body2" color="white">
               <MuiLink component={Link} to="/about-us" underline="hover" color="white">دربارهٔ ویکی‌پیشه</MuiLink>
             </Typography>
@@ -89,7 +111,14 @@ function MainFooter({fixed = false}) {
               <MuiLink component={Link} to="/contact-us" underline="hover" color="white">تماس با ما</MuiLink>
             </Typography>
           </Box>
-          <Typography variant="body2" color="white" align="center" mt={2} sx={{color: "grey.300"}}>
+          <Typography
+            variant="body2"
+            color="white"
+            align="center"
+            sx={{
+              mt: 2,
+              color: "grey.300"
+            }}>
             ۱۴۰۳ &#169; تمام حقوق وبگاه ویکی‌پیشه متعلق به موسسهٔ فرهنگان است.
           </Typography>
         </Box>

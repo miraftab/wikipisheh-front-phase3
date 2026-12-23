@@ -72,17 +72,42 @@ function HomeCircleSearch() {
   {/*/!*Logo*!/*/
   }
   const circleHeader = (
-    <Box component="img" src="/logo/logo-white.svg" alt="logo" maxHeight={{xs: "5rem", md: "6rem"}}
-         width="auto" height="auto" mb={2}/>);
+    <Box
+      component="img"
+      src="/logo/logo-white.svg"
+      alt="logo"
+      sx={{
+        maxHeight: {xs: "5rem", md: "6rem"},
+        width: "auto",
+        height: "auto",
+        mb: 2
+      }} />);
 
   {/* Text */
   }
   const circleBottom = (
-    <Box width="90%" display="flex" flexDirection="column" alignItems="center" mt={2}>
-      <Typography variant="subtitle2" color="secondary.main" textAlign="center">
+    <Box
+      sx={{
+        width: "90%",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        mt: 2
+      }}>
+      <Typography
+        variant="subtitle2"
+        sx={{
+          color: "secondary.main",
+          textAlign: "center"
+        }}>
         فرهنگ پیشه‌ها با مشارکت شما کامل می‌شود.
       </Typography>
-      <Typography variant="subtitle2" color="secondary.main" textAlign="center">
+      <Typography
+        variant="subtitle2"
+        sx={{
+          color: "secondary.main",
+          textAlign: "center"
+        }}>
         جستجو کنید یا پیشنهاد دهید.
       </Typography>
       <Tooltip title="درآمدی بر ویکی‌پیشه" arrow>
@@ -140,12 +165,23 @@ function HomeCircleSearch() {
   return (
     <CircledCenterContents circleHeader={circleHeader} circleBottom={circleBottom}>
       {/* Search and Suggest */}
-      <Box display="flex" flexDirection={{xs: "column", md: "row"}} width={{sx: "100%", md: "75vw"}} rowGap={4}
-           columnGap={1} justifyContent={{xs: "center", md: "space-between"}}
-           alignItems="center">
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: {xs: "column", md: "row"},
+          width: {sx: "100%", md: "75vw"},
+          rowGap: 4,
+          columnGap: 1,
+          justifyContent: {xs: "center", md: "space-between"},
+          alignItems: "center"
+        }}>
 
-        <Box flexGrow={1} component="form" onSubmit={handleSubmit(onSearchSubmit)}>
-          <Grid container width="100%" spacing={1}>
+        <Box component="form" onSubmit={handleSubmit(onSearchSubmit)} sx={{
+          flexGrow: 1
+        }}>
+          <Grid container spacing={1} sx={{
+            width: "100%"
+          }}>
             <Grid size={{xs: 12, md: 9}}>
               <WpTextField id="basicSearch" size="small" label="" variant="outlined" fullWidth required
                            placeholder="جستجوی واژه"
@@ -169,8 +205,12 @@ function HomeCircleSearch() {
         <Divider orientation="vertical" flexItem
                  sx={{borderRight: "2px solid #c7af7e", display: {xs: "none", md: "block"}}}></Divider>
 
-        <Box flexGrow={1} component="form" onSubmit={handleSubmitSuggest(onSuggestSubmit)}>
-          <Grid container width="100%" spacing={1}>
+        <Box component="form" onSubmit={handleSubmitSuggest(onSuggestSubmit)} sx={{
+          flexGrow: 1
+        }}>
+          <Grid container spacing={1} sx={{
+            width: "100%"
+          }}>
             <Grid size={{xs: 12, md: 9}}>
               <WpTextField id="suggestWord" size="small" label="" variant="outlined" fullWidth required
                            placeholder="پیشنهاد واژه"

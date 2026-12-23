@@ -10,9 +10,17 @@ function GetNamePage() {
   const Offset = styled("div")(({theme}) => theme.mixins.toolbar);
 
   return (
-    <Box width="100vw" height="100vh" overflow="hidden" display="flex" flexDirection="column"
-         justifyContent="space-between"
-         alignItems="space-between" position="relative">
+    <Box
+      sx={{
+        width: "100vw",
+        height: "100vh",
+        overflow: "hidden",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        alignItems: "space-between",
+        position: "relative"
+      }}>
       <WpPageMetaData title="ثبت‌نام" description="ویکی‌پیشه، فرهنگ واژگان پیشه‌ها" name="ثبت‌نام" canonicalUrl='get-name'/>
 
       <LoginHeader/>
