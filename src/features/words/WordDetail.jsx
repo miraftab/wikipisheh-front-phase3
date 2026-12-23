@@ -21,7 +21,7 @@ const renderWordDefinition = (word, definition) => {
   let showNumber = true;
   if (number === 1 && word.definitions?.length < 2) showNumber = false;
 
-  if (definition_text || synonyms.length > 0 || antonyms.length > 0) {
+  if (definition_text || category.length > 0 || synonyms.length > 0 || antonyms.length > 0) {
     return (
       <WordDefinition
         key={number}

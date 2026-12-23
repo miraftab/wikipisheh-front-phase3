@@ -76,7 +76,7 @@ function WordCart({word}) {
             {word.definition &&
               <Chip component="span" label={categoriesChip(word.definition?.categories)} size="small" sx={{px: 0.5}}/>}
             {" "}
-            {word.definition?.definition_text && word.definition?.definition_text !== "None" && truncateText(word.definition?.definition_text?.replaceAll("**", ""), 45)}
+            {word.definition?.definition_text && truncateText(word.definition?.definition_text?.replaceAll("**", ""), 45)}
           </Typography>
 
         </CardContent>

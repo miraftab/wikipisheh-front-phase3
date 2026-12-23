@@ -14,7 +14,7 @@ function WordDefinition({category, definition, synonyms, antonyms, relatedWords,
 
   return (
     <Box display="flex" flexDirection="column" rowGap={1} mt={2} width='100%'>
-      {(definition || synonyms.length > 0 || antonyms.length > 0) &&
+      {(definition || category.length > 0 || synonyms.length > 0 || antonyms.length > 0) &&
         <Box display="flex" columnGap={1} width='100%'>
           {showNumber &&
             <Typography variant="body" align="justify" sx={{whiteSpace: "pre-line"}}>
@@ -23,7 +23,7 @@ function WordDefinition({category, definition, synonyms, antonyms, relatedWords,
           <Typography variant="body" align="justify" sx={{whiteSpace: "pre-line",width: '100%'}}>
             {category.length > 0 && <Chip label={categoriesChip(category)} size="small" sx={{px: 0.5}}/>}
             {" "}
-            {definition && definition !== "None" &&
+            {definition &&
               <RenderRelatedWordDefinition definition={definition} relatedWords={relatedWords}/>
             }
           </Typography>
@@ -34,7 +34,7 @@ function WordDefinition({category, definition, synonyms, antonyms, relatedWords,
         <Box>
           {synonyms.length > 0 &&
             <Box display="flex" alignItems="flex-start" columnGap={1} mt={1} ml={{xs: 0, sm: "1rem"}}>
-              {(definition && definition !== "None")
+              {definition
                 ? <Chip label="مترادف" size="small" sx={{bgcolor: "primary.main", color: "common.white", px: 0.5}}/>
                 : <KeyboardBackspaceOutlinedIcon fontSize="small"/>
               }
