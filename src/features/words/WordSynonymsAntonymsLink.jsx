@@ -15,7 +15,7 @@ function WordSynonymsAntonymsLink({wordsArray}) {
         </MuiLink>,
       )
       : objArray.push(<MuiLink underline="hover" component={Link} to={`/words/${w.word_slug}`} key={w.word_slug}>
-        {w.word_title}({w.definition_number ? digitsEnToFa(w.definition_number) : ""})
+        {w.word_title}{w.reference_number ? `(${digitsEnToFa(w.reference_number)})` : ""}
       </MuiLink>);
   });
 
