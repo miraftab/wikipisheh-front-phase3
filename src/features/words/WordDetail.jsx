@@ -18,8 +18,8 @@ const renderWordDefinition = (word, definition) => {
   const relatedWords = definition.related_inline_words;
   const number = definition.definition_number;
 
-  let showNumber = true;
-  if (number === 1 && word.definitions?.length < 2) showNumber = false;
+  // the API only returns definitions that have content
+  const showNumber = word.definitions.length > 1;
 
   if (definition_text || category.length > 0 || synonyms.length > 0 || antonyms.length > 0) {
     return (
