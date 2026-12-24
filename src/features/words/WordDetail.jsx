@@ -11,7 +11,7 @@ import WordImage from "./WordImage.jsx";
 import KeyboardBackspaceOutlinedIcon from "@mui/icons-material/KeyboardBackspaceOutlined";
 
 const renderWordDefinition = (word, definition) => {
-  const antonyms = word.antonyms;
+  const antonyms = definition.antonyms;
   const definition_text = definition.definition_text;
   const synonyms = definition.synonyms;
   const category = definition.categories;

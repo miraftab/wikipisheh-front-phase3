@@ -107,8 +107,8 @@ function WordCart({word}) {
           }
 
           <Typography sx={{mt: 1,}}>
-            {word.definition &&
-              <Chip component="span" label={categoriesChip(word.definition?.categories)} size="small" sx={{px: 0.5}}/>}
+            {word.definition?.categories.length > 0 &&
+              <Chip component="span" label={categoriesChip(word.definition.categories)} size="small" sx={{px: 0.5}}/>}
             {" "}
             {word.definition?.definition_text && truncateText(word.definition?.definition_text?.replaceAll("**", ""), 45)}
           </Typography>
